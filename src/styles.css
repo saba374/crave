@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #AE271A;
+  --color-on-primary: #FFEFED;
+  --color-primary-container: #FF7763;
+  --color-secondary: #006855;
+  --color-on-secondary: #C3FFEC;
+  --color-secondary-container: #9DF0D7;
+  --color-on-secondary-container: #005B4B;
+  --color-surface: #FFF5EE;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F9EFE8;
+  --color-surface-container: #F1E6DF;
+  --color-surface-container-high: #ECE0D9;
+  --color-surface-variant: #E6DBD3;
+  --color-on-surface: #332E2A;
+  --color-on-surface-variant: #615A56;
+  --color-outline: #7D7570;
+  --color-outline-variant: #B4ABA6;
+
+  --font-display: "Red Hat Display", sans-serif;
+  --font-headline: "Red Hat Display", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+}
+
+/* Base & Overflow Guard */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Editorial Warm Hairline Borders & Frosted Sticky Header */
+.border-outline-variant {
+  border-color: rgba(51, 46, 42, 0.13) !important;
+}
+
+header.sticky {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* =========================
+   Dark Mode Theme Tokens
+   ========================= */
+html.dark body { background-color: #110D0A !important; color: #F9EFE8 !important; }
+html.dark header.sticky { background-color: rgba(29, 25, 21, 0.88) !important; }
+html.dark .bg-surface { background-color: #110D0A !important; }
+html.dark .bg-surface-container-lowest { background-color: #1D1915 !important; }
+html.dark .bg-surface-container-low { background-color: #241F1A !important; }
+html.dark .bg-surface-container { background-color: #2B2520 !important; }
+html.dark .bg-surface-variant { background-color: #38302A !important; }
+html.dark .text-on-surface { color: #F9EFE8 !important; }
+html.dark .text-on-surface-variant { color: #C7BCB5 !important; }
+html.dark .text-primary { color: #FF8A7A !important; }
+html.dark .text-secondary { color: #7EEAD0 !important; }
+html.dark .bg-primary { background-color: #D94534 !important; color: #FFF5EE !important; }
+html.dark .bg-secondary-container { background-color: #12453A !important; color: #9DF0D7 !important; }
+html.dark .text-on-secondary-container { color: #9DF0D7 !important; }
+html.dark .border-outline-variant,
+html.dark .border-outline { border-color: rgba(249, 239, 232, 0.13) !important; }
+html.dark .border-primary { border-color: #FF8A7A !important; }
+html.dark .border-secondary { border-color: #7EEAD0 !important; }
+html.dark input, html.dark textarea { color: #F9EFE8 !important; }
+html.dark input::placeholder { color: #A99E97 !important; }
+html.dark .hover\:bg-surface-container:hover,
+html.dark .hover\:bg-surface-container-low:hover { background-color: #332C26 !important; }
+
+/* Subtle Floating Photo Badge */
+.crave-photo-badge {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(51, 46, 42, 0.08);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(51, 46, 42, 0.1);
+}
+html.dark .crave-photo-badge {
+  background-color: rgba(29, 25, 21, 0.88);
+  border-color: rgba(249, 239, 232, 0.12);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Tactile Card Elevation & Smooth Image Zoom */
+.crave-card {
+  box-shadow: 0 1px 3px rgba(51, 46, 42, 0.045);
+  transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+.crave-card:hover {
+  box-shadow: 0 12px 26px -10px rgba(51, 46, 42, 0.18);
+}
+html.dark .crave-card:hover {
+  box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.6);
+}
+.crave-card img {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.crave-card:hover img {
+  transform: scale(1.04);
+}
+
+/* Toast & Tooltips (Light + Dark Contrast) */
+.crave-tooltip {
+  background-color: #332E2A;
+  color: #FFF5EE;
+}
+html.dark .crave-tooltip {
+  background-color: #F9EFE8;
+  color: #110D0A;
+}
+.crave-tooltip-arrow-bottom {
+  border-color: transparent transparent #332E2A transparent;
+}
+html.dark .crave-tooltip-arrow-bottom {
+  border-color: transparent transparent #F9EFE8 transparent;
+}
+.crave-tooltip-arrow-top {
+  border-color: #332E2A transparent transparent transparent;
+}
+html.dark .crave-tooltip-arrow-top {
+  border-color: #F9EFE8 transparent transparent transparent;
+}
+
+/* Step List Hairline Dividers */
+.crave-step-item + .crave-step-item {
+  padding-top: 14px;
+  border-top: 1px solid rgba(51, 46, 42, 0.08);
+}
+html.dark .crave-step-item + .crave-step-item {
+  border-top-color: rgba(249, 239, 232, 0.08);
+}
+
+/* =========================
+   GPU Curtain Theme Transition (Top -> Bottom, Zero Lag)
+   ========================= */
+html.crave-theme-switching,
+html.crave-theme-switching * {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: craveCurtainDown 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: clip-path;
+}
+
+@keyframes craveCurtainDown {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0% 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none !important; }
+}
+
+/* Clean Print-Friendly Recipe Sheet */
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  article, section {
+    border: none !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
