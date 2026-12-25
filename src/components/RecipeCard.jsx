@@ -20,7 +20,10 @@ export default function RecipeCard({ recipe, fromLabel = 'Recipes', fromPath = '
           <img
             src={recipe.img}
             alt={recipe.title}
+            width="800"
+            height="600"
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <span className="crave-photo-badge absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full font-mono text-xs text-primary tabular-nums">

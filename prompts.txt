@@ -1,0 +1,101 @@
+================================================================================
+CRAVE — SMART RECIPE & MEAL PLANNER
+Prompt Log (Organized in Chronological Order)
+Repository: https://github.com/saba374/crave.git
+Date: December 25, 2026
+================================================================================
+
+PHASE 1: PROJECT INSPECTION, LINKING & LIVE PREVIEW
+--------------------------------------------------------------------------------
+Prompt 1:
+"Check inside the Desktop/food recipe folder, read the project files, and link
+all the pages together."
+
+Prompt 2:
+"This is my project that we will fix. First, render this site here so I can
+see it in the side preview."
+
+
+PHASE 2: BUG FIXES & RESPONSIVE DESIGN
+--------------------------------------------------------------------------------
+Prompt 3:
+"There are many bugs — please fix them, and then make it a responsive website
+for tablet, mobile, and PC."
+
+
+PHASE 3: UI ANIMATIONS, THEME TOGGLE & NAVIGATION
+--------------------------------------------------------------------------------
+Prompt 4:
+"Add UI animations that are clean, subtle, not noisy, and not cluttered."
+
+Prompt 5:
+"For the dark and light theme, show a single toggle button on screen instead of
+all three options at once so pressing it switches between themes. Also add a
+smooth curtain-style theme transition that slides down from the top with no lag.
+And fix the Saved button to show only a bookmark icon instead of text."
+
+
+PHASE 4: INGREDIENT AUTOCOMPLETE & EXPANDED BEGINNER RECIPES
+--------------------------------------------------------------------------------
+Prompt 6:
+"Add automatic suggestions when someone types an ingredient. Also add all steps
+of each recipe as if a beginner is cooking — the current steps are too short
+and missing steps. Mention all required ingredients clearly."
+
+Prompt 7:
+"Add more recipes in the same detailed beginner-friendly way. They can be
+Pakistani, Chinese, or famous dishes like pastas, etc."
+
+Prompt 8:
+"On the first page, when clicking the Food, Drink, or Baking tab, only three
+recipes show up. Add more recipes to each tab, not just three."
+
+Prompt 9:
+"When I went to the Mood tab and opened a recipe, I couldn't find a back
+button. Please check and fix that too."
+
+
+PHASE 5: EDITORIAL DESIGN POLISH
+--------------------------------------------------------------------------------
+Prompt 10:
+"Check what design improvements can be made without generic clutter or filler."
+
+Prompt 11:
+"Apply all the suggested design improvements."
+
+
+PHASE 6: REACT MIGRATION, TAILWIND CSS v4 & FRAMER MOTION
+--------------------------------------------------------------------------------
+Prompt 12:
+"Please use React since my teacher said using React will earn bonus marks.
+Also remove the word 'app' where it says 'How to use Crave on web and app' —
+don't mention 'app' on the website."
+
+Prompt 13:
+"Use Tailwind CSS and a motion library to improve UI motion with smooth,
+production-grade animations."
+
+
+PHASE 7: TOOLTIPS, EXTRA FEATURES & DEPLOYMENT
+--------------------------------------------------------------------------------
+Prompt 14:
+"Add hover tooltips so when the cursor hovers over an icon button (like ?),
+it shows 'Help' or what that icon does. Add this for all required icon buttons."
+
+Prompt 15:
+"Check if there are any other useful features we can add without cluttering
+the current interface."
+
+Prompt 16:
+"Implement all five suggested features (Serving Size Scaler 1x/2x, one-click
+Add to Grocery List, Grocery Auto-Aisle & Item Delete, Interactive Weekly Meal
+Planner slot swapping, and Print-Friendly Recipe Sheet)."
+
+Prompt 17:
+"Push the project to https://github.com/saba374/crave.git, add a .gitignore
+file, and tell me how many pages this site has."
+
+
+================================================================================
+END OF PROMPT LOG (17 Build Prompts + 11 Pages + 29 Complete Recipes)
+================================================================================

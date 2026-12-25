@@ -164,7 +164,15 @@ export default function RecipeGuidePage() {
         <div className="flex flex-col gap-6">
           <article className="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
             <div className="aspect-[4/3] w-full bg-surface-container-low">
-              <img src={recipe.img} alt={recipe.title} className="w-full h-full object-cover" />
+              <img
+                src={recipe.img}
+                alt={recipe.title}
+                width="800"
+                height="600"
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="p-6 flex flex-col justify-center gap-2.5">
               <span className="text-xs font-semibold text-secondary">
