@@ -12,38 +12,13 @@ const GROCERY_KEY = 'crave-grocery-items';
 const PLANNER_KEY = 'crave-meal-plan';
 
 const DEFAULT_MEAL_PLAN = [
-  {
-    day: 'Monday',
-    tag: '2 slots',
-    slots: [
-      { label: 'Dinner · Food', slug: 'lahori-chicken-biryani' },
-      { label: 'Afternoon · Drink', slug: 'chaunsa-mango-lassi' }
-    ]
-  },
-  {
-    day: 'Tuesday',
-    tag: '2 slots',
-    slots: [
-      { label: 'Lunch · Food', slug: 'creamy-chicken-alfredo-pasta' },
-      { label: 'Evening · Drink', slug: 'mint-margarita' }
-    ]
-  },
-  {
-    day: 'Wednesday',
-    tag: '2 slots',
-    slots: [
-      { label: 'Dinner · Food', slug: 'chicken-chow-mein' },
-      { label: 'Evening · Drink', slug: 'karak-doodh-patti-chai' }
-    ]
-  },
-  {
-    day: 'Weekend Bake',
-    tag: 'Baking',
-    slots: [
-      { label: 'Saturday · Cake', slug: 'fudgy-chocolate-lava-cake' },
-      { label: 'Sunday · Sweet', slug: 'classic-tres-leches-milk-cake' }
-    ]
-  }
+  { day: 'Monday', tag: '0 slots', slots: [] },
+  { day: 'Tuesday', tag: '0 slots', slots: [] },
+  { day: 'Wednesday', tag: '0 slots', slots: [] },
+  { day: 'Thursday', tag: '0 slots', slots: [] },
+  { day: 'Friday', tag: '0 slots', slots: [] },
+  { day: 'Saturday', tag: '0 slots', slots: [] },
+  { day: 'Sunday', tag: '0 slots', slots: [] }
 ];
 
 function guessAisle(text) {
@@ -63,18 +38,7 @@ function guessAisle(text) {
   return 'Pantry & Spices';
 }
 
-const DEFAULT_GROCERIES = [
-  { id: 'g1', aisle: 'Produce', text: '2 ripe Chaunsa mangoes', checked: false },
-  { id: 'g2', aisle: 'Produce', text: 'Fresh mint & coriander bunch', checked: true },
-  { id: 'g3', aisle: 'Produce', text: '5 ripe red tomatoes & fresh ginger', checked: false },
-  { id: 'g4', aisle: 'Produce', text: '1 large lemon & fresh basil', checked: false },
-  { id: 'g5', aisle: 'Pantry & Spices', text: 'Aged basmati rice (1 kg)', checked: true },
-  { id: 'g6', aisle: 'Pantry & Spices', text: 'Garam masala & green cardamom pods', checked: false },
-  { id: 'g7', aisle: 'Pantry & Spices', text: 'Soy sauce, rice vinegar & roasted peanuts', checked: false },
-  { id: 'g8', aisle: 'Dairy & Drinks', text: 'Thick plain yogurt & whole milk', checked: false },
-  { id: 'g9', aisle: 'Dairy & Drinks', text: 'Barista oat milk', checked: false },
-  { id: 'g10', aisle: 'Dairy & Drinks', text: 'Dried hibiscus petals & yuzu juice', checked: false }
-];
+const DEFAULT_GROCERIES = [];
 
 const DEFAULT_PREFS = ['Pakistani & Halal', 'Chinese & East Asian', 'Drinks & Mocktails'];
 
@@ -100,9 +64,7 @@ export function AppProvider({ children }) {
   });
 
   const [user, setUser] = useState(() => readJson(USER_KEY, null));
-  const [savedSlugs, setSavedSlugs] = useState(() =>
-    readJson(SAVED_KEY, ['lahori-chicken-biryani', 'chaunsa-mango-lassi', 'creamy-chicken-alfredo-pasta'])
-  );
+  const [savedSlugs, setSavedSlugs] = useState(() => readJson(SAVED_KEY, []));
   const [preferences, setPreferences] = useState(() => readJson(PREFS_KEY, DEFAULT_PREFS));
   const [groceries, setGroceries] = useState(() => readJson(GROCERY_KEY, DEFAULT_GROCERIES));
   const [mealPlan, setMealPlan] = useState(() => readJson(PLANNER_KEY, DEFAULT_MEAL_PLAN));
@@ -272,6 +234,37 @@ export function AppProvider({ children }) {
     showToast('Meal plan updated');
   }, [showToast]);
 
+  const addMealSlot = useCallback((dayIndex, slug) => {
+    const rec = slug || 'lahori-chicken-biryani';
+    setMealPlan((prev) =>
+      prev.map((day, dIdx) => {
+        if (dIdx !== dayIndex) return day;
+        const nextSlots = [...day.slots, { label: `Meal ${day.slots.length + 1}`, slug: rec }];
+        return {
+          ...day,
+          slots: nextSlots,
+          tag: `${nextSlots.length} slot${nextSlots.length === 1 ? '' : 's'}`
+        };
+      })
+    );
+    showToast('Added to meal plan');
+  }, [showToast]);
+
+  const removeMealSlot = useCallback((dayIndex, slotIndex) => {
+    setMealPlan((prev) =>
+      prev.map((day, dIdx) => {
+        if (dIdx !== dayIndex) return day;
+        const nextSlots = day.slots.filter((_, sIdx) => sIdx !== slotIndex);
+        return {
+          ...day,
+          slots: nextSlots,
+          tag: `${nextSlots.length} slot${nextSlots.length === 1 ? '' : 's'}`
+        };
+      })
+    );
+    showToast('Removed from meal plan');
+  }, [showToast]);
+
   return (
     <AppContext.Provider
       value={{
@@ -292,6 +285,8 @@ export function AppProvider({ children }) {
         resetGroceryChecks,
         mealPlan,
         updateMealSlot,
+        addMealSlot,
+        removeMealSlot,
         toast,
         showToast
       }}

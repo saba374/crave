@@ -5,10 +5,11 @@ import { useApp } from '../context/AppContext';
 import Tooltip from '../components/Tooltip';
 
 export default function MealPlannerPage() {
-  const { user, mealPlan, updateMealSlot, addMultipleGroceryItems } = useApp();
+  const { user, mealPlan, updateMealSlot, addMealSlot, removeMealSlot, addMultipleGroceryItems } = useApp();
   const navigate = useNavigate();
   const [previewUnlocked, setPreviewUnlocked] = useState(false);
   const [editingSlot, setEditingSlot] = useState(null); // "dayIdx-slotIdx"
+  const [addingDay, setAddingDay] = useState(null);
   const isUnlocked = Boolean(user) || previewUnlocked;
 
   const handleSendWeekToGrocery = () => {
@@ -103,6 +104,9 @@ export default function MealPlannerPage() {
                   <h2 className="text-base font-semibold text-on-surface">{col.day}</h2>
                   <span className="font-mono text-xs text-primary">{col.tag}</span>
                 </div>
+                {col.slots.length === 0 && addingDay !== dIdx && (
+                  <p className="text-xs text-on-surface-variant">No meals planned yet.</p>
+                )}
                 {col.slots.map((slot, sIdx) => {
                   const rec = getRecipeBySlug(slot.slug);
                   const slotKey = `${dIdx}-${sIdx}`;
@@ -111,18 +115,30 @@ export default function MealPlannerPage() {
                     <div key={slotKey} className="flex flex-col gap-1">
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-xs font-medium text-secondary">{slot.label}</span>
-                        <Tooltip label={isEditing ? 'Done' : 'Swap recipe'}>
-                          <button
-                            type="button"
-                            onClick={() => setEditingSlot(isEditing ? null : slotKey)}
-                            aria-label={`Swap ${slot.label} on ${col.day}`}
-                            className="w-6 h-6 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-low cursor-pointer"
-                          >
-                            <span className="material-symbols-outlined text-sm" aria-hidden="true">
-                              {isEditing ? 'check' : 'swap_horiz'}
-                            </span>
-                          </button>
-                        </Tooltip>
+                        <div className="flex items-center gap-0.5">
+                          <Tooltip label={isEditing ? 'Done' : 'Swap recipe'}>
+                            <button
+                              type="button"
+                              onClick={() => setEditingSlot(isEditing ? null : slotKey)}
+                              aria-label={`Swap ${slot.label} on ${col.day}`}
+                              className="w-6 h-6 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-low cursor-pointer"
+                            >
+                              <span className="material-symbols-outlined text-sm" aria-hidden="true">
+                                {isEditing ? 'check' : 'swap_horiz'}
+                              </span>
+                            </button>
+                          </Tooltip>
+                          <Tooltip label="Remove meal">
+                            <button
+                              type="button"
+                              onClick={() => removeMealSlot(dIdx, sIdx)}
+                              aria-label={`Remove ${slot.label} on ${col.day}`}
+                              className="w-6 h-6 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-low cursor-pointer"
+                            >
+                              <span className="material-symbols-outlined text-sm" aria-hidden="true">close</span>
+                            </button>
+                          </Tooltip>
+                        </div>
                       </div>
 
                       {isEditing ? (
@@ -152,6 +168,34 @@ export default function MealPlannerPage() {
                     </div>
                   );
                 })}
+                {addingDay === dIdx ? (
+                  <select
+                    defaultValue=""
+                    onChange={(e) => {
+                      if (e.target.value) {
+                        addMealSlot(dIdx, e.target.value);
+                        setAddingDay(null);
+                      }
+                    }}
+                    className="w-full rounded-lg bg-surface-container-low border border-outline-variant px-2.5 py-1.5 text-xs text-on-surface focus:border-primary focus:outline-none"
+                  >
+                    <option value="">Choose a recipe…</option>
+                    {RECIPES.map((r) => (
+                      <option key={r.slug} value={r.slug}>
+                        {r.title}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setAddingDay(dIdx)}
+                    className="mt-auto inline-flex items-center justify-center gap-1 rounded-full border border-outline-variant px-3 py-1.5 text-xs font-semibold text-on-surface hover:bg-surface-container-low cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-sm" aria-hidden="true">add</span>
+                    <span>Add meal</span>
+                  </button>
+                )}
               </article>
             ))}
           </div>
