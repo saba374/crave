@@ -57,7 +57,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AppProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <div className="min-h-screen flex flex-col bg-surface text-on-surface">
             <Navbar />
             <AnimatedRoutes />

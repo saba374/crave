@@ -421,7 +421,7 @@ export const INGREDIENT_SUGGESTIONS = [
   }
 ];
 
-export const RECIPES = [
+const RAW_RECIPES = [
   {
     "slug": "lahori-chicken-biryani",
     "category": "foods",
@@ -1483,6 +1483,11 @@ export const RECIPES = [
     ]
   }
 ];
+
+const withBase = (src) =>
+  src.startsWith('/') ? `${import.meta.env.BASE_URL}${src.slice(1)}` : src;
+
+export const RECIPES = RAW_RECIPES.map((r) => ({ ...r, img: withBase(r.img) }));
 
 export function getRecipeBySlug(slug) {
   return RECIPES.find((r) => r.slug === slug) || RECIPES[0];
